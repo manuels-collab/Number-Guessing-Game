@@ -1,0 +1,132 @@
+/* Reset & base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #1e1f28, #3a3b55);
+    color: #fff;
+    perspective: 1000px;
+    overflow: hidden;
+}
+
+/* Container */
+.container {
+    width: 100%;
+    max-width: 450px;
+    padding: 20px;
+    text-align: center;
+}
+
+/* Cards */
+.card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    padding: 30px 20px;
+    margin-bottom: 20px;
+    transform: translateZ(0);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px) rotateX(3deg) rotateY(3deg);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Titles */
+.title {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+/* Input fields */
+.input-field {
+    width: calc(50% - 10px);
+    margin: 5px;
+    padding: 12px 15px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.input-field:focus {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.05);
+}
+
+/* 3D Floating Buttons */
+.btn {
+    padding: 12px 30px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #ff6ec4, #7873f5);
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 0 #6a54f0, 0 8px 15px rgba(0, 0, 0, 0.2);
+    transform-style: preserve-3d;
+}
+
+.btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #6a54f0, 0 5px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Floating effect */
+.floating-btn {
+    animation: float 2.5s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotateX(0deg) rotateY(0deg); }
+    50% { transform: translateY(-10px) rotateX(2deg) rotateY(2deg); }
+}
+
+/* Result messages */
+.message-card {
+    padding: 20px;
+    border-radius: 15px;
+    background: rgba(0, 0, 0, 0.4);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    transform: translateZ(20px);
+    animation: popIn 0.5s ease forwards;
+}
+
+.result-text {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.counter-text {
+    font-size: 1rem;
+    color: #ddd;
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.5) translateZ(-50px); opacity: 0; }
+    100% { transform: scale(1) translateZ(20px); opacity: 1; }
+}
+
+/* Responsive */
+@media screen and (max-width: 500px) {
+    .input-field {
+        width: 100%;
+    }
+}
